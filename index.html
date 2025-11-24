@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Configuración para que el diseño se adapte a móviles y pantallas pequeñas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AirQuality Now</title>
+
+    <!-- Hoja de estilos normalize para homogeneizar estilos entre navegadores -->
+    <link rel="stylesheet" href="./css/normalize.css">
+
+    <!-- Estilos principales de la aplicación -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Librería jQuery utilizada para realizar peticiones AJAX a la API -->
+    <script 
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+        crossorigin="anonymous">
+    </script>
+
+    <!-- Archivo principal JavaScript (con módulos ES6) -->
+    <script type="module" src="./js/main.js"></script>
+</head>
+
+
+<!-- Atributo data-page para aplicar estilos específicos de la portada -->
+<body data-page="index">
+
+    <!-- CABECERA DE LA APLICACIÓN -->
+    <header>
+        <div class="header-inner">
+            <h1>Visualiza la calidad del aire de las principales ciudades de Europa</h1>
+            <h2>Fuente: open-meteo.com</h2>
+        </div>
+    </header>
+
+
+    <!-- BUSCADOR DE CIUDADES -->
+    <div class="search-wrapper">
+        <input 
+            id="searchInput"
+            type="text"
+            class="search-input"
+            placeholder="Buscar ciudad o país..."
+            aria-label="Buscar ciudad o país"
+        >
+    </div>
+
+
+    <!-- LAYOUT PRINCIPAL: Tabla de ciudades + leyenda -->
+    <section class="layout">
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main>
+
+            <!-- Barra de carga que se muestra mientras se descargan los datos -->
+            <div id="loadingBar" class="loading-bar">
+                <span class="spinner"></span>
+                Descargando datos…
+            </div>
+
+            <!-- Tabla de ciudades (oculta hasta que se cargan los datos) -->
+            <table id="citiesTable" class="table-hidden">
+                <h3>Ciudades destacadas</h3>
+                <thead>
+                    <tr>
+                        <th>Ciudad</th>
+                        <th>País</th>
+                        <th>Calidad del aire</th>
+                        <!-- Columna del botón "Ver detalle" -->
+                        <th aria-label="Ver detalle"></th>
+                    </tr>
+                </thead>
+
+                <!-- El cuerpo de la tabla se rellena dinámicamente con JS -->
+                <tbody id="citiesTableBody"></tbody>
+            </table>
+        </main>
+
+
+        <!-- ASIDE CON LA LEYENDA DE COLORES -->
+        <aside class="legend">
+            <h3>Leyenda</h3>
+
+            <p>
+                La calidad del aire se mide en función de la concentración de PM2.5 en el aire.
+                Cuanto más elevado sea este valor, peor es la calidad del aire.
+            </p>
+
+            <p>Toda la información que aparece en la tabla se actualiza cada hora.</p>
+
+            <!-- Lista de niveles de calidad del aire según el valor numérico -->
+            <ul class="legend-list">
+                <li class="aq-very-good">
+                    <span class="aq-badge">Muy buena</span>
+                    <span class="legend-range">PM2.5&#58; 0 &lt; 10</span>
+                </li>
+
+                <li class="aq-good">
+                    <span class="aq-badge">Buena</span>
+                    <span class="legend-range">PM2.5&#58; 10 &#45; 20</span>
+                </li>
+
+                <li class="aq-moderate">
+                    <span class="aq-badge">Moderada</span>
+                    <span class="legend-range">PM2.5&#58; 20 &#45; 35</span>
+                </li>
+
+                <li class="aq-bad">
+                    <span class="aq-badge">Mala</span>
+                    <span class="legend-range">PM2.5&#58; 35 &#45; 50</span>
+                </li>
+
+                <li class="aq-very-bad">
+                    <span class="aq-badge">Muy mala</span>
+                    <span class="legend-range">PM2.5&#58; &#x2265; 50</span>
+                </li>
+            </ul>
+        </aside>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        &#169; DWEC04TE01 - Jabier Zurro Aduriz
+    </footer>
+
+</body>
+</html>

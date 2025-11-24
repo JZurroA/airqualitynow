@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Adaptación a móviles y pantallas pequeñas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AirQuality Now - Detalle ciudad</title>
+
+    <!-- Estilos base y estilos principales -->
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Librería jQuery para las peticiones a la API -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+
+    <!-- Script principal de la aplicación -->
+    <script type="module" src="../js/main.js"></script>
+</head>
+
+<!-- data-page para aplicar estilos específicos de esta vista -->
+<body data-page="city">
+
+    <!-- Cabecera igual que en index -->
+    <header>
+        <div class="header-inner">
+            <h1>Visualiza la calidad del aire de las principales ciudades de Europa</h1>
+            <h2>Fuente: open-meteo.com</h2>
+        </div>
+    </header>
+
+
+    <main class="city-main">
+
+        <!-- Botón para volver a la página principal -->
+        <div class="city-back">
+            <button id="btnBack" class="btn-detalle">
+                ← Volver al resumen
+            </button>
+        </div>
+
+
+        <!-- Tarjeta HERO con imagen + datos principales + botón de favoritos -->
+        <section class="city-hero">
+
+            <!-- Imagen ilustrativa de la ciudad -->
+            <figure class="city-hero__media">
+                <!-- Se rellenan por JS -->
+                <img id="cityImage" src="" alt="Vista de la ciudad" />
+                <figcaption class="city-hero__caption">
+                    Imagen ilustrativa de la ciudad. Fuente: Wikimedia Commons.
+                </figcaption>
+            </figure>
+
+            <!-- Columna derecha con nombre, país, favoritos y datos principales -->
+            <div class="city-hero__info">
+
+                <!-- Encabezado con ciudad + país + botón favorito -->
+                <div class="city-hero__header">
+                    <div>
+                        <h2 id="cityName" class="city-name">Nombre de la ciudad</h2>
+                        <p id="cityCountry" class="city-country">País</p>
+                    </div>
+
+                    <!-- Botón para marcar/desmarcar favoritos -->
+                    <button
+                        id="favButton"
+                        class="city-fav-btn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Marcar como ciudad favorita"
+                    >
+                        &#x2661;
+                    </button>
+                </div>
+
+                <!-- Datos de la ciudad (habitantes, PM2.5, PM10...) -->
+                <dl class="city-data">
+
+                    <div class="city-data__row">
+                        <dt>Habitantes</dt>
+                        <dd><span id="cityPopulation">&lt;</span></dd>
+                    </div>
+
+                    <div class="city-data__row">
+                        <dt>Calidad del aire</dt>
+                        <dd>
+                            <!-- La clase se actualiza según el nivel -->
+                            <span id="cityQualityWrapper" class="aq-unknown">
+                                <span id="cityQualityLabel" class="aq-badge">Sin datos</span>
+                            </span>
+                        </dd>
+                    </div>
+
+                    <div class="city-data__row">
+                        <dt>PM2.5</dt>
+                        <dd>
+                            <span id="cityPm25">&lt;</span>
+                            <span class="unit">µg/m³</span>
+                        </dd>
+                    </div>
+
+                    <div class="city-data__row">
+                        <dt>PM10</dt>
+                        <dd>
+                            <span id="cityPm10">&lt;</span>
+                            <span class="unit">µg/m³</span>
+                        </dd>
+                    </div>
+
+                    <div class="city-data__row">
+                        <dt>Última actualización</dt>
+                        <dd><span id="cityLastUpdate">&lt;</span></dd>
+                    </div>
+
+                </dl>
+            </div>
+        </section>
+
+
+        <!-- Tarjeta del gráfico histórico -->
+        <section class="city-chart-card">
+
+            <!-- Cabecera del gráfico con controles -->
+            <header class="city-chart-header">
+                <div>
+                    <h3>Histórico de calidad del aire</h3>
+                    <p class="city-chart-subtitle">
+                        Evolución de los niveles de PM2.5 y PM10 en las últimas horas/días.
+                    </p>
+                </div>
+
+                <!-- Controles de filtro y botón para comparar -->
+                <div class="city-chart-header-right">
+                    <div class="chart-controls">
+                        <label for="pollutantSelect">Contaminante:</label>
+                        <select id="pollutantSelect">
+                            <option value="pm2_5" selected>PM2.5</option>
+                            <option value="pm10">PM10</option>
+                        </select>
+
+                        <label for="daysSelect">Periodo:</label>
+                        <select id="daysSelect">
+                            <option value="1">Últimas 24h</option>
+                            <option value="3" selected>Últimos 3 días</option>
+                            <option value="7">Última semana</option>
+                        </select>
+                    </div>
+
+                    <!-- Ir a la página comparativa -->
+                    <button
+                        id="btnCompare"
+                        class="btn-detalle btn-compare-city"
+                        type="button"
+                    >
+                        Comparar históricos
+                    </button>
+                </div>
+            </header>
+
+            <!-- Contenedor del gráfico SVG (se rellena dinámicamente) -->
+            <div id="chartContainer" class="chart-container"></div>
+
+            <!-- Pie con información de la fuente -->
+            <p class="city-chart-caption">
+                Datos de calidad del aire obtenidos en tiempo casi real a través de la API de open-meteo.com.
+            </p>
+        </section>
+    </main>
+
+
+    <!-- Pie de página -->
+    <footer>
+        &#169; DWEC04TE01 - Jabier Zurro Aduriz
+    </footer>
+
+</body>
+</html>

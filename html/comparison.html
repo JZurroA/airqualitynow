@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Permite adaptar el diseño a móviles y pantallas pequeñas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AirQuality Now - Comparativa</title>
+
+    <!-- Reinicio de estilos entre navegadores -->
+    <link rel="stylesheet" href="../css/normalize.css">
+
+    <!-- Estilos principales de la aplicación -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- jQuery para realizar peticiones AJAX a la API -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+
+    <!-- Archivo JS principal (usa módulos ES6) -->
+    <script type="module" src="../js/main.js"></script>
+</head>
+
+
+<!-- Atributo data-page usado para activar la lógica específica de la comparativa -->
+<body data-page="compare">
+
+    <!-- CABECERA -->
+    <header>
+        <div class="header-inner">
+            <h1>Comparativa de calidad del aire</h1>
+            <h2>Compara el histórico de varias ciudades europeas</h2>
+        </div>
+    </header>
+
+
+    <main class="compare-main">
+
+        <!-- Botón para volver al index -->
+        <div class="city-back">
+            <button id="btnBack" class="btn-detalle">
+                ← Volver al resumen
+            </button>
+        </div>
+
+
+        <!-- TARJETA DE CONTROLES DE COMPARACIÓN -->
+        <section class="compare-controls">
+            <h2>Comparativa de ciudades</h2>
+
+            <!-- Selección de ciudades: el JS rellena estos select dinámicamente -->
+            <div class="compare-select-group">
+                <label for="cityCompare1">Ciudad 1:</label>
+                <select id="cityCompare1"></select>
+
+                <label for="cityCompare2">Ciudad 2:</label>
+                <select id="cityCompare2"></select>
+
+                <label for="cityCompare3">Ciudad 3:</label>
+                <select id="cityCompare3"></select>
+            </div>
+
+            <!-- Selección del contaminante y rango temporal -->
+            <div class="compare-select-group">
+                <label for="pollutantCompare">Contaminante:</label>
+                <select id="pollutantCompare">
+                    <option value="pm2_5" selected>PM2.5</option>
+                    <option value="pm10">PM10</option>
+                </select>
+
+                <label for="daysCompare">Periodo:</label>
+                <select id="daysCompare">
+                    <option value="1">Últimas 24h</option>
+                    <option value="3" selected>Últimos 3 días</option>
+                    <option value="7">Última semana</option>
+                </select>
+            </div>
+
+            <!-- Botón que fuerza la actualización del gráfico -->
+            <button id="btnCompareRun" class="btn-compare-run">
+                Actualizar gráfica
+            </button>
+        </section>
+
+
+        <!-- TARJETA DEL GRÁFICO COMPARATIVO -->
+        <section class="compare-chart-card">
+
+            <header class="compare-chart-header">
+                <h3>Histórico comparado</h3>
+                <p>Comparación de los niveles de contaminación entre ciudades.</p>
+            </header>
+
+            <!-- Aquí se dibuja el SVG generado dinamicamente -->
+            <div id="compareChartContainer" class="chart-container"></div>
+
+            <!-- KPIs del periodo comparado: medias, máximos, último dato, etc. -->
+            <section class="compare-kpis">
+                <h3 class="compare-kpis-title">Resumen del periodo seleccionado</h3>
+                <div id="compareKpiContainer" class="kpi-grid"></div>
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        &#169; DWEC04TE01 - Jabier Zurro Aduriz
+    </footer>
+
+</body>
+</html>
